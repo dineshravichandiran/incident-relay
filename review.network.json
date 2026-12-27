@@ -1,0 +1,28 @@
+{
+  "metadata": {
+    "name": "review",
+    "front_man": "reviewer",
+    "description": "Independent uncertainty check for synthetic exercises"
+  },
+  "tools": [
+    {
+      "name": "reviewer",
+      "function": {
+        "description": "Identify one missing observation in the supplied exercise. Do not infer a root cause or suggest operations.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "instructions": "Identify one missing observation in the supplied exercise. Do not infer a root cause or suggest operations.",
+      "tools": []
+    }
+  ]
+}

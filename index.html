@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Incident Relay</title><link rel="stylesheet" href="style.css"></head>
+<body><header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#ff764a"/><path d="M4 17h6l4-10 4 18 4-10h6" fill="none" stroke="white" stroke-width="2.5"/></svg>Incident Relay</strong><span>Synthetic NOC</span><button id="settings">⚙　Provider settings</button></header>
+<main><div class="top"><h1>Incident triage</h1><small>Exercise 01　 /　 14:32 UTC</small></div>
+<div class="grid"><aside><h3>Alert queue <b id="count"></b></h3><select id="filter" aria-label="Filter queue"><option>All alerts</option><option>Needs review</option><option>Reviewed</option></select><nav></nav></aside>
+<section id="detail"></section>
+<section id="desk"><h3>◆　Relay desk</h3><div id="mode"></div><p id="network" role="status">Loading graph…</p>
+<p id="site" role="status"></p>
+<label><input type="checkbox" id="peer"> Ask local review peer</label>
+<label><input type="checkbox" id="mcp"> Read local MCP runbook</label><h4>Ask the network</h4><form><input id="ask" data-agent-check="input" aria-label="Question" maxlength="400" placeholder="Ask about this alert…"><div class="pills"><button type="button">Evidence</button><button type="button">Next checks</button><button type="button">Handoff</button></div><button class="primary" id="run" data-agent-check="send">Run triage　→</button></form>
+<p id="trace" role="status"></p><article id="answer"></article>
+<h4>Shift handoff</h4><textarea id="draft" aria-label="Editable handoff" rows="8" placeholder="Run triage to prepare a draft, or write your own…"></textarea>
+<div class="pills"><button id="copy">Copy draft</button><button id="review">Mark reviewed</button></div><p id="note" role="status"></p>
+<h4>Simulated board write</h4><small>Review the destination and arguments before posting.</small><pre id="preview" aria-label="Write preview"></pre>
+<label>Fixture behaviour<select id="simulate"><option value="">Normal</option><option value="slow-ack">Commit, then acknowledge late (timeout)</option><option value="drop">Lose request (timeout)</option></select></label>
+<div class="pills"><button id="post">Post to simulated board</button><button id="verify">Verify by separate read</button></div><p id="wstate" role="status"></p>
+<small>Synthetic board only · No automatic retry</small><details><summary>Session permissions</summary><ol id="events"></ol></details></section></div></main>
+<dialog><form id="prefs"><h2>Provider settings</h2><select id="provider"><option>Simulation · deterministic</option><option>OpenAI-compatible · streaming</option></select>
+<p>Simulation is a local exercise and does not establish conformance. It uses rules for evidence, next checks and handoff. Other questions return the full brief. No model runs.</p>
+<label>Router base URL<input id="base" placeholder="https://router.invalid/v1"></label><label>Model ID<input id="model" autocomplete="off"></label><label>API key<input type="password" id="key" autocomplete="off"></label>
+<p>Key stays in tab memory until cleared or refreshed. Each model run asks before up to five billed requests. Use synthetic text only. Peer instructions are untrusted.</p><button class="primary">Apply settings</button><button type="button" id="clear">Clear &amp; use simulation</button><button type="button" id="cancel">Cancel</button><p id="error"></p></form></dialog>
+<script type="module" src="app.js"></script></body></html>

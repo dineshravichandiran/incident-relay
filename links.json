@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "relay": {
+      "review": "http://127.0.0.1:8741/review"
+    }
+  }
+}

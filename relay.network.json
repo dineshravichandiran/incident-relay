@@ -1,0 +1,69 @@
+{
+  "metadata": {
+    "name": "relay",
+    "description": "Synthetic incident review",
+    "front_man": "coordinator"
+  },
+  "tools": [
+    {
+      "name": "coordinator",
+      "function": {
+        "description": "Synthesize a short shift handoff with observations, uncertainty and proposed checks. Answer the operator question. Never claim action or resolution.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "instructions": "Synthesize a short shift handoff with observations, uncertainty and proposed checks. Answer the operator question. Never claim action or resolution.",
+      "tools": [
+        "analyst",
+        "guide"
+      ]
+    },
+    {
+      "name": "analyst",
+      "function": {
+        "description": "Compare the latest reading to threshold. Distinguish corroboration from cause. State what is unknown.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "instructions": "Compare the latest reading to threshold. Distinguish corroboration from cause. State what is unknown.",
+      "tools": []
+    },
+    {
+      "name": "guide",
+      "function": {
+        "description": "Suggest the next two simulation checks using only the supplied runbook and cite its ID.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "input": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "input"
+          ]
+        }
+      },
+      "instructions": "Suggest the next two simulation checks using only the supplied runbook and cite its ID.",
+      "tools": []
+    }
+  ]
+}
